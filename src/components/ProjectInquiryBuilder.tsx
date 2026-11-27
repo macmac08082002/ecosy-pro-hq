@@ -1,7 +1,19 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Mail, Send, SlidersHorizontal } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Copy,
+  Loader2,
+  Mail,
+  RotateCcw,
+  Send,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { ENGINEERING_SERVICES, STUDIO_CONTACT } from '../data/studioData';
 import { useLanguage } from '../i18n/LanguageContext';
+
+const INTAKE_LEAD_ENDPOINT = 'https://api.ecosy.pro/v1/intake/lead';
 
 const BUDGET_OPTIONS = [
   { id: 'mvp', en: '$1,500 – $5,000 (MVP / Focused Module)', vi: '35 – 120 triệu VNĐ (MVP / Module)' },
@@ -15,6 +27,8 @@ const TIMELINE_OPTIONS = [
   { id: 'standard', en: '1 – 2 Months (Standard Launch)', vi: '1 – 2 tháng (Ra mắt chuẩn)' },
   { id: 'quarter', en: '3+ Months (Roadmap Partner)', vi: '3+ tháng (Đồng hành dài hạn)' },
 ];
+
+type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 
 interface ProjectInquiryBuilderProps {
   compact?: boolean;
@@ -30,7 +44,13 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
   const [clientName, setClientName] = useState<string>('');
   const [contactHandle, setContactHandle] = useState<string>('');
   const [summary, setSummary] = useState<string>('');
+  const [websiteTrap, setWebsiteTrap] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
+  const [copiedTicket, setCopiedTicket] = useState<boolean>(false);
+  const [submitState, setSubmitState] = useState<SubmitState>('idle');
+  const [ticketId, setTicketId] = useState<string>('');
+  const [receivedAt, setReceivedAt] = useState<string>('');
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
   const toggleService = (id: string) => {
     setSelectedServices((prev) =>
@@ -97,6 +117,115 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
     }
   };
 
+  const handleCopyTicket = async () => {
+    if (!ticketId) return;
+    try {
+      await navigator.clipboard.writeText(ticketId);
+      setCopiedTicket(true);
+      window.setTimeout(() => setCopiedTicket(false), 2200);
+    } catch {
+      setCopiedTicket(false);
+    }
+  };
+
+  const handleDirectSubmit = async () => {
+    const cleanName = clientName.trim();
+    const cleanContact = contactHandle.trim();
+
+    if (cleanName.length < 2) {
+      setSubmitState('error');
+      setErrorMessage(
+        locale === 'vi'
+          ? 'Vui lòng nhập Họ tên hoặc tên Công ty (tối thiểu 2 ký tự) trước khi gửi.'
+          : 'Please enter your name or company (at least 2 characters) before submitting.'
+      );
+      document.getElementById('inquiry-name')?.focus();
+      return;
+    }
+
+    if (cleanContact.length < 3) {
+      setSubmitState('error');
+      setErrorMessage(
+        locale === 'vi'
+          ? 'Vui lòng nhập số Zalo, Telegram hoặc Email để đội ngũ liên hệ phản hồi.'
+          : 'Please enter your Email, Telegram, or Zalo handle so our engineers can reply.'
+      );
+      document.getElementById('inquiry-contact')?.focus();
+      return;
+    }
+
+    setSubmitState('submitting');
+    setErrorMessage('');
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const response = await fetch(INTAKE_LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          clientName: cleanName,
+          contactHandle: cleanContact,
+          services: selectedServices,
+          budget,
+          timeline,
+          summary: summary.trim(),
+          locale,
+          website: websiteTrap,
+        }),
+        signal: controller.signal,
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        ticketId?: string;
+        receivedAt?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.ok || !payload.ticketId) {
+        throw new Error(
+          payload.error ||
+            (locale === 'vi'
+              ? `Máy chủ tiếp nhận trả lỗi HTTP ${response.status}. Vui lòng thử lại.`
+              : `Intake server returned HTTP ${response.status}. Please retry.`)
+        );
+      }
+
+      setTicketId(payload.ticketId);
+      setReceivedAt(payload.receivedAt || new Date().toISOString());
+      setSubmitState('success');
+    } catch (err) {
+      const fallbackMsg =
+        locale === 'vi'
+          ? 'Không thể kết nối cổng tiếp nhận trực tuyến. Vui lòng thử lại hoặc dùng nút Sao chép Brief bên dưới.'
+          : 'Unable to reach the live intake gateway. Please retry or use Copy Brief below.';
+      const msg =
+        err instanceof Error && err.name === 'AbortError'
+          ? locale === 'vi'
+            ? 'Kết nối quá thời gian chờ (15s). Vui lòng bấm Thử lại.'
+            : 'Request timed out (15s). Please click Retry.'
+          : err instanceof Error && err.message
+            ? err.message
+            : fallbackMsg;
+      setErrorMessage(msg);
+      setSubmitState('error');
+    } finally {
+      window.clearTimeout(timer);
+    }
+  };
+
+  const handleResetSubmission = () => {
+    setSubmitState('idle');
+    setTicketId('');
+    setReceivedAt('');
+    setErrorMessage('');
+  };
+
   return (
     <div
       id="inquiry"
@@ -111,20 +240,20 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
             <span>
               {t({
                 en: 'Interactive Project Inquiry',
-                vi: 'Tạo Bản Tóm Tắt Yêu Cầu Dự Án',
+                vi: 'Gửi Yêu Cầu Dự Án Trực Tiếp',
               })}
             </span>
           </div>
           <h2 className="mt-2 font-display text-xl font-semibold tracking-tight text-[#F8FAFC] sm:text-2xl">
             {t({
-              en: 'Scope Your Project in 60 Seconds',
-              vi: 'Khởi tạo Project Brief trong 60 giây',
+              en: 'Scope & Submit Your Project in 60 Seconds',
+              vi: 'Khởi tạo & Gửi Project Brief trong 60 giây',
             })}
           </h2>
           <p className="mt-1.5 text-sm text-slate-400">
             {t({
-              en: 'Select your engineering scope below to auto-generate a clean project brief for Email, Zalo, or Telegram.',
-              vi: 'Chọn mảng dịch vụ, ngân sách và tiến độ để tự động đóng gói Brief chuẩn gửi qua Email, Zalo hoặc Telegram.',
+              en: 'Select your engineering scope and submit directly on this page to receive an instant tracking ticket — no mail app required.',
+              vi: 'Chọn mảng dịch vụ, ngân sách và gửi thẳng trên trình duyệt để nhận mã tiếp nhận ngay lập tức — không cần mở ứng dụng Email.',
             })}
           </p>
         </div>
@@ -133,6 +262,21 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left: Form Inputs */}
         <div className="space-y-6 lg:col-span-7">
+          {/* Honeypot field hidden from human users */}
+          <div className="sr-only" aria-hidden="true">
+            <label htmlFor="inquiry-website">Website</label>
+            <input
+              id="inquiry-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={websiteTrap}
+              onChange={(e) => setWebsiteTrap(e.target.value)}
+              className="text-base"
+            />
+          </div>
+
           {/* Services Multi-Select */}
           <div>
             <label className="block font-mono text-xs uppercase tracking-wider text-slate-300">
@@ -225,13 +369,17 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
                 htmlFor="inquiry-name"
                 className="block font-mono text-xs uppercase tracking-wider text-slate-300"
               >
-                {t({ en: '4. Your Name / Company', vi: '4. Họ tên / Công ty' })}
+                {t({ en: '4. Your Name / Company *', vi: '4. Họ tên / Công ty *' })}
               </label>
               <input
                 id="inquiry-name"
                 type="text"
+                required
                 value={clientName}
-                onChange={(e) => setClientName(e.target.value)}
+                onChange={(e) => {
+                  setClientName(e.target.value);
+                  if (submitState === 'error') setSubmitState('idle');
+                }}
                 placeholder={t({
                   en: 'e.g. Alex Nguyen · Acme Labs',
                   vi: 'VD: Nguyễn Minh · Công ty ABC',
@@ -245,13 +393,17 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
                 htmlFor="inquiry-contact"
                 className="block font-mono text-xs uppercase tracking-wider text-slate-300"
               >
-                {t({ en: '5. Email / Telegram / Zalo', vi: '5. Số Zalo / Telegram / Email' })}
+                {t({ en: '5. Email / Telegram / Zalo *', vi: '5. Số Zalo / Telegram / Email *' })}
               </label>
               <input
                 id="inquiry-contact"
                 type="text"
+                required
                 value={contactHandle}
-                onChange={(e) => setContactHandle(e.target.value)}
+                onChange={(e) => {
+                  setContactHandle(e.target.value);
+                  if (submitState === 'error') setSubmitState('idle');
+                }}
                 placeholder={t({
                   en: 'e.g. alex@company.com or @handle',
                   vi: 'VD: 09xx... hoặc @telegram',
@@ -283,7 +435,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
           </div>
         </div>
 
-        {/* Right: Auto-generated Brief Preview + 1-Click Actions */}
+        {/* Right: Auto-generated Brief Preview + Live 1-Click Submit */}
         <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#090A0F] p-5 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
@@ -292,60 +444,179 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#10B981]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
-                <span>{t({ en: 'Ready', vi: 'Sẵn sàng' })}</span>
+                <span>
+                  {submitState === 'success'
+                    ? t({ en: 'Submitted', vi: 'Đã tiếp nhận' })
+                    : t({ en: 'Live Intake Ready', vi: 'Sẵn sàng gửi trực tiếp' })}
+                </span>
               </span>
             </div>
 
-            <pre className="mt-4 max-h-64 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-300">
-              {compiledBrief}
-            </pre>
+            {submitState === 'success' ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-4 rounded-xl border border-[#10B981]/40 bg-[#10B981]/[0.08] p-4"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#10B981]"
+                    strokeWidth={1.9}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-[#F8FAFC]">
+                      {t({
+                        en: 'Inquiry Received by Ecosy Studio',
+                        vi: 'Đã tiếp nhận yêu cầu dự án thành công',
+                      })}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      {t({
+                        en: 'Your project brief is logged directly in our engineering queue. We will respond via your provided contact handle.',
+                        vi: 'Hồ sơ dự án đã được lưu trực tiếp vào hệ thống điều phối. Kỹ sư phụ trách sẽ liên hệ qua thông tin bạn đã cung cấp.',
+                      })}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#10B981]/30 bg-[#090A0F] px-3 py-2">
+                      <div>
+                        <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                          {t({ en: 'Tracking Ticket', vi: 'Mã hồ sơ theo dõi' })}
+                        </span>
+                        <span className="font-mono text-sm font-bold tabular-nums text-[#10B981]">
+                          {ticketId}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleCopyTicket}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-white/[0.12] bg-[#11131A] px-2.5 py-1 text-xs font-medium text-[#F8FAFC] transition-all hover:border-[#10B981]/50 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                      >
+                        {copiedTicket ? (
+                          <Check className="h-3.5 w-3.5 text-[#10B981]" strokeWidth={2} />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5 text-[#22D3EE]" strokeWidth={1.6} />
+                        )}
+                        <span>
+                          {copiedTicket
+                            ? t({ en: 'Copied', vi: 'Đã chép' })
+                            : t({ en: 'Copy ID', vi: 'Chép mã' })}
+                        </span>
+                      </button>
+                    </div>
+
+                    {receivedAt && (
+                      <p className="mt-2 font-mono text-[11px] tabular-nums text-slate-400">
+                        {t({ en: 'Logged at', vi: 'Thời gian ghi nhận' })}:{' '}
+                        {new Date(receivedAt).toLocaleString(locale === 'vi' ? 'vi-VN' : 'en-US')}
+                      </p>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={handleResetSubmission}
+                      className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#22D3EE] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                    >
+                      <RotateCcw className="h-3 w-3" strokeWidth={1.75} />
+                      <span>
+                        {t({ en: 'Edit or submit another brief', vi: 'Chỉnh sửa hoặc gửi thêm yêu cầu' })}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <pre className="mt-4 max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-300">
+                {compiledBrief}
+              </pre>
+            )}
           </div>
 
           <div className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-4">
-            <a
-              href={mailtoHref}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#090A0F] transition-all hover:bg-white active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
-            >
-              <Mail className="h-4 w-4" strokeWidth={1.75} />
-              <span>
-                {t({
-                  en: 'Send Brief via Email (1-Click)',
-                  vi: 'Gửi Brief qua Email (1-Click)',
-                })}
-              </span>
-            </a>
+            {submitState === 'error' && errorMessage && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-lg border border-red-400/40 bg-red-500/10 p-3 text-xs text-[#FCA5A5]"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FCA5A5]" strokeWidth={1.8} />
+                <div className="min-w-0 flex-1">
+                  <p className="leading-relaxed">{errorMessage}</p>
+                </div>
+              </div>
+            )}
 
             <button
               type="button"
-              onClick={handleCopyBrief}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-[#11131A] px-4 py-2.5 text-xs font-medium text-[#F8FAFC] transition-all hover:border-[#22D3EE]/50 hover:bg-[#161922] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              disabled={submitState === 'submitting'}
+              onClick={handleDirectSubmit}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#090A0F] transition-all hover:bg-white active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
             >
-              {copied ? (
+              {submitState === 'submitting' ? (
                 <>
-                  <Check className="h-4 w-4 text-[#10B981]" strokeWidth={2} />
-                  <span className="text-[#10B981]">
+                  <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
+                  <span>
                     {t({
-                      en: 'Brief Copied — Paste into Zalo or Telegram',
-                      vi: 'Đã sao chép Brief — Dán ngay vào Zalo / Telegram',
+                      en: 'Submitting Inquiry...',
+                      vi: 'Đang gửi yêu cầu trực tiếp...',
+                    })}
+                  </span>
+                </>
+              ) : submitState === 'error' ? (
+                <>
+                  <RotateCcw className="h-4 w-4" strokeWidth={1.85} />
+                  <span>
+                    {t({
+                      en: 'Retry Direct Submission',
+                      vi: 'Thử gửi yêu cầu trực tiếp lại',
                     })}
                   </span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-4 w-4 text-[#22D3EE]" strokeWidth={1.5} />
+                  <Send className="h-4 w-4" strokeWidth={1.85} />
                   <span>
                     {t({
-                      en: 'Copy Brief for Zalo / Telegram',
-                      vi: 'Sao chép Brief gửi Zalo / Telegram',
+                      en: 'Submit Inquiry Now (1-Click)',
+                      vi: 'Gửi Yêu Cầu Trực Tiếp (1-Chạm)',
                     })}
                   </span>
                 </>
               )}
             </button>
 
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={handleCopyBrief}
+                className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#11131A] px-3 py-2 text-xs font-medium text-[#F8FAFC] transition-all hover:border-[#22D3EE]/50 hover:bg-[#161922] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#10B981]" strokeWidth={2} />
+                    <span className="text-[#10B981]">
+                      {t({ en: 'Brief Copied', vi: 'Đã chép Brief' })}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5 text-[#22D3EE]" strokeWidth={1.5} />
+                    <span>{t({ en: 'Copy Brief', vi: 'Sao chép Brief' })}</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href={mailtoHref}
+                className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#11131A] px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:border-white/[0.24] hover:text-[#F8FAFC] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              >
+                <Mail className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.6} />
+                <span>{t({ en: 'Email Fallback', vi: 'Gửi qua Email' })}</span>
+              </a>
+            </div>
+
             <p className="flex items-center justify-center gap-1.5 pt-1 text-center font-mono text-[11px] text-[#818A9A]">
-              <Send className="h-3 w-3" strokeWidth={1.5} />
               <span>{STUDIO_CONTACT.email}</span>
+              <span>&middot;</span>
+              <span>api.ecosy.pro</span>
             </p>
           </div>
         </div>
