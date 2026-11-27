@@ -47,8 +47,8 @@ export function ServicesPage() {
       step: '02',
       title: t({ en: 'Principal-Led Execution', vi: 'Triển khai Chuẩn Production' }),
       desc: t({
-        en: 'Clean TypeScript/Python architecture built directly by senior engineering specialists with weekly testable builds.',
-        vi: 'Kỹ sư Principal trực tiếp phát triển mã nguồn TypeScript/Python sạch, có bản build kiểm thử định kỳ hàng tuần.',
+        en: 'Clean Flutter (Dart), TypeScript, and Python architecture built directly by senior engineering specialists with weekly testable builds.',
+        vi: 'Kỹ sư Principal trực tiếp phát triển mã nguồn Flutter (Dart), TypeScript & Python sạch, có bản build kiểm thử định kỳ hàng tuần.',
       }),
     },
     {
@@ -103,7 +103,7 @@ export function ServicesPage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#inquiry"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#F8FAFC] px-5 py-3 text-sm font-semibold text-[#090A0F] transition-colors hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#F8FAFC] px-5 py-3 text-sm font-semibold text-[#090A0F] transition-all hover:bg-white active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
               >
                 <span>
                   {t({ en: 'Build Your Project Brief', vi: 'Tạo Yêu cầu Dự án (60s)' })}
@@ -184,7 +184,7 @@ export function ServicesPage() {
                     {svc.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded border border-white/[0.06] bg-[#090A0F] px-2 py-0.5 font-mono text-[10px] text-slate-400"
+                        className="rounded border border-white/[0.06] bg-[#090A0F] px-2 py-0.5 font-mono text-[11px] text-slate-400"
                       >
                         {tech}
                       </span>

@@ -1,0 +1,16 @@
+# Cloudflare Workers Assets Ignore — Block config, build, and secret files from edge exposure
+wrangler.jsonc
+wrangler.toml
+.wrangler/
+.env
+.env.*
+.git/
+.gitignore
+package.json
+package-lock.json
+tsconfig*.json
+vite.config.ts
+tailwind.config.js
+postcss.config.js
+worker.js
+*.map

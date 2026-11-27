@@ -113,7 +113,7 @@ export function HomePage() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 to="/apps/ecosy-spend"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#F8FAFC] px-5 py-3 text-sm font-semibold text-[#090A0F] transition-colors hover:bg-white"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#F8FAFC] px-5 py-3 text-sm font-semibold text-[#090A0F] transition-all hover:bg-white active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
               >
                 <span>
                   {t({ en: 'Preview Ecosy Spend App', vi: 'Trải nghiệm App Ecosy Spend' })}
@@ -122,7 +122,7 @@ export function HomePage() {
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-[#11131A] px-5 py-3 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#22D3EE]/50 hover:bg-[#161922]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-[#11131A] px-5 py-3 text-sm font-medium text-[#F8FAFC] transition-all hover:border-[#22D3EE]/50 hover:bg-[#161922] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
               >
                 <span>
                   {t({ en: 'Engineering Services', vi: 'Dịch vụ Kỹ thuật & Báo giá' })}
@@ -151,7 +151,7 @@ export function HomePage() {
                 </span>
               </div>
               <p className="mt-2 font-display text-sm font-semibold text-[#F8FAFC]">
-                iOS &amp; Android (Expo Fabric)
+                Flutter (Dart · Native ARM64 120fps)
               </p>
               <p className="mt-1 text-xs text-slate-400">
                 {t({
@@ -252,9 +252,9 @@ export function HomePage() {
                       <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-[#090A0F]">
                         <DivisionIcon type={div.icon} />
                       </div>
-                      <span className="font-mono text-xs text-slate-500">DIV {div.index}</span>
+                      <span className="font-mono text-xs text-[#818A9A]">DIV {div.index}</span>
                     </div>
-                    <span className="rounded-full border border-white/[0.1] bg-[#090A0F] px-2.5 py-1 font-mono text-[10px] text-[#22D3EE]">
+                    <span className="rounded-full border border-white/[0.1] bg-[#090A0F] px-2.5 py-1 font-mono text-[11px] text-[#22D3EE]">
                       {t(div.badge)}
                     </span>
                   </div>
@@ -313,9 +313,20 @@ export function HomePage() {
                 </span>
               </div>
 
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
-                Ecosy Spend
-              </h2>
+              <div className="mt-4 flex items-center gap-3.5">
+                <img
+                  src="/apps/ecosy-spend/icon.webp"
+                  alt="Ecosy Spend official app icon"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-12 w-12 shrink-0 rounded-2xl border border-white/[0.14] shadow-lg shadow-black/40 sm:h-14 sm:w-14"
+                />
+                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
+                  Ecosy Spend
+                </h2>
+              </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
                 {t({
                   en: '3-Second Offline Expense Ledger & Trial-Trap Bill Radar crafted in Warm Paper (#F8F7F4) and Deep Forest Teal (#0F766E). Built for Google Play & Apple App Store with zero bank login and zero invasive ads.',
@@ -356,7 +367,7 @@ export function HomePage() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
                   to="/apps/ecosy-spend"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#F8FAFC] px-5 py-3 text-sm font-semibold text-[#090A0F] transition-colors hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#F8FAFC] px-5 py-3 text-sm font-semibold text-[#090A0F] transition-all hover:bg-white active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
                 >
                   <span>
                     {t({ en: 'Open Ecosy Spend Showcase', vi: 'Xem Chi Tiết Ecosy Spend' })}
@@ -411,7 +422,7 @@ export function HomePage() {
                 className="hairline-card flex flex-col justify-between rounded-xl p-5"
               >
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#22D3EE]">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#22D3EE]">
                     {svc.code}
                   </span>
                   <h3 className="mt-2 font-display text-base font-semibold tracking-tight text-[#F8FAFC]">
@@ -425,7 +436,7 @@ export function HomePage() {
                   {svc.stack.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-white/[0.06] bg-[#090A0F] px-2 py-0.5 font-mono text-[10px] text-slate-400"
+                      className="rounded border border-white/[0.06] bg-[#090A0F] px-2 py-0.5 font-mono text-[11px] text-slate-400"
                     >
                       {tag}
                     </span>
@@ -647,7 +658,7 @@ export function HomePage() {
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#22D3EE]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#22D3EE]">
                       {t(member.division)}
                     </p>
                     <h3 className="mt-1.5 font-display text-lg font-semibold tracking-tight text-[#F8FAFC]">
@@ -665,7 +676,7 @@ export function HomePage() {
                     {member.focus.map((item) => (
                       <span
                         key={item}
-                        className="rounded border border-white/[0.06] bg-[#090A0F] px-2 py-0.5 font-mono text-[10px] text-slate-400"
+                        className="rounded border border-white/[0.06] bg-[#090A0F] px-2 py-0.5 font-mono text-[11px] text-slate-400"
                       >
                         {item}
                       </span>
@@ -689,8 +700,8 @@ export function HomePage() {
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">
                 {t({
-                  en: 'Every product ships with strict TypeScript contracts, deterministic edge behavior, minimal runtime dependencies, and responsive cross-device craft.',
-                  vi: 'Mọi sản phẩm được xây dựng với TypeScript chuẩn xác, vận hành ổn định trên Edge, không phình thư viện rác và mượt trên mọi màn hình.',
+                  en: 'Every product ships with strict Flutter (Dart) and TypeScript contracts, deterministic edge behavior, minimal runtime dependencies, and responsive cross-device craft.',
+                  vi: 'Mọi sản phẩm được xây dựng với mã nguồn Flutter (Dart) & TypeScript chuẩn xác, vận hành ổn định trên Edge, không phình thư viện rác và mượt trên mọi màn hình.',
                 })}
               </p>
             </div>

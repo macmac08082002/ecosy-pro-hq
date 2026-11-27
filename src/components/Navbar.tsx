@@ -60,7 +60,7 @@ export function Navbar() {
         {/* Brand */}
         <Link
           to="/"
-          className="group flex shrink-0 items-center gap-3 focus:outline-none"
+          className="group flex shrink-0 items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
           aria-label="Ecosy Studio Home"
         >
           <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.12] bg-[#11131A]">
@@ -76,7 +76,7 @@ export function Navbar() {
             <span className="font-display text-sm font-semibold tracking-tight text-[#F8FAFC] transition-colors group-hover:text-white">
               Ecosy Studio
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
               VektorZero Labs
             </span>
           </div>
@@ -141,7 +141,7 @@ export function Navbar() {
 
           <Link
             to="/services#inquiry"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#11131A] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] transition-colors hover:border-[#22D3EE]/50 hover:bg-[#161922]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#11131A] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] transition-all hover:border-[#22D3EE]/50 hover:bg-[#161922] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
           >
             <span>{t({ en: 'Start a Project', vi: 'Gửi Yêu cầu' })}</span>
             <ArrowRight className="h-3.5 w-3.5 text-[#22D3EE]" strokeWidth={1.5} />
@@ -154,7 +154,7 @@ export function Navbar() {
             type="button"
             onClick={() => setLocale(locale === 'en' ? 'vi' : 'en')}
             aria-label="Switch language between English and Vietnamese"
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#11131A] px-2.5 font-mono text-xs font-medium text-slate-200"
+            className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#11131A] px-3 font-mono text-xs font-medium text-slate-200 transition-all hover:border-white/[0.18] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
           >
             <Globe className="h-3.5 w-3.5 text-[#22D3EE]" strokeWidth={1.5} />
             <span>{locale.toUpperCase()}</span>
@@ -165,7 +165,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-[#11131A] text-slate-300 transition-colors hover:border-white/[0.18] hover:text-white"
+            className="inline-flex h-11 min-w-[44px] w-11 items-center justify-center rounded-lg border border-white/[0.08] bg-[#11131A] text-slate-300 transition-all hover:border-white/[0.18] hover:text-white active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" strokeWidth={1.5} />

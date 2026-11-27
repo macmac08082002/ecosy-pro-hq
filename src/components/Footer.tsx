@@ -211,11 +211,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentYear} Ecosy Studio · VektorZero Labs. All rights reserved.
           </p>
-          <p className="font-mono text-[11px] text-slate-500">
+          <p className="font-mono text-[11px] text-[#818A9A]">
             Edge Hosted · Google Play &amp; App Store Governance Ready
           </p>
         </div>

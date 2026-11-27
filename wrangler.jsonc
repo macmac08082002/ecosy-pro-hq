@@ -1,5 +1,6 @@
 {
   "name": "ecosy-pro-hq",
+  "main": "./worker.js",
   "compatibility_date": "2026-03-01",
   "workers_dev": true,
   "routes": [
@@ -14,6 +15,19 @@
   ],
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/wrangler.jsonc",
+      "/wrangler.toml",
+      "/.assetsignore",
+      "/.env",
+      "/.env.*",
+      "/.git/*",
+      "/package.json",
+      "/package-lock.json",
+      "/tsconfig.json",
+      "/worker.js"
+    ]
   }
 }

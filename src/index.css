@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ecosy-obsidian-canvas: #0B0D10;
+  --ecosy-obsidian-surface: #14171D;
+  --ecosy-obsidian-subtle: #1C2029;
+  --ecosy-obsidian-border: #262B36;
+  --ecosy-text-primary: #F4F5F7;
+  --ecosy-text-secondary: #9AA3B2;
+  --ecosy-text-tertiary: #818A9A;
+  --ecosy-accent-web: #22D3EE;
+  --ecosy-accent-mint: #2DD4BF;
+  --ecosy-paper-canvas: #F8F7F4;
+  --ecosy-paper-tertiary: #646B78;
+}
+
 @layer base {
   html {
     background-color: #090A0F;
@@ -28,6 +42,14 @@
   h4 {
     font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
   }
+
+  html[lang='vi'] h1,
+  html[lang='vi'] h2,
+  html[lang='vi'] h3,
+  html[lang='vi'] h4,
+  html[lang='vi'] .font-display {
+    font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
 }
 
 .tabular-nums {
@@ -52,4 +74,19 @@
 .hairline-card:hover {
   border-color: rgba(255, 255, 255, 0.16);
   background-color: #141720;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

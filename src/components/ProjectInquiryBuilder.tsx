@@ -146,14 +146,14 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
                     key={svc.id}
                     type="button"
                     onClick={() => toggleService(svc.id)}
-                    className={`flex items-start justify-between gap-2 rounded-xl border p-3 text-left text-xs transition-colors ${
+                    className={`flex items-start justify-between gap-2 rounded-xl border p-3 text-left text-xs transition-all active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
                       active
                         ? 'border-[#22D3EE]/50 bg-[#22D3EE]/[0.08] text-[#F8FAFC]'
                         : 'border-white/[0.08] bg-[#090A0F] text-slate-400 hover:border-white/[0.16] hover:text-slate-200'
                     }`}
                   >
                     <div>
-                      <p className="font-mono text-[10px] text-[#22D3EE]">{svc.code}</p>
+                      <p className="font-mono text-[11px] text-[#22D3EE]">{svc.code}</p>
                       <p className="mt-0.5 font-medium leading-snug">
                         {locale === 'vi' ? svc.title.vi : svc.title.en}
                       </p>
@@ -186,7 +186,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
                 id="inquiry-budget"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-xs text-[#F8FAFC] focus:border-[#22D3EE] focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-base text-[#F8FAFC] focus:border-[#22D3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 sm:text-sm"
               >
                 {BUDGET_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -207,7 +207,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
                 id="inquiry-timeline"
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-xs text-[#F8FAFC] focus:border-[#22D3EE] focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-base text-[#F8FAFC] focus:border-[#22D3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 sm:text-sm"
               >
                 {TIMELINE_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -236,7 +236,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
                   en: 'e.g. Alex Nguyen · Acme Labs',
                   vi: 'VD: Nguyễn Minh · Công ty ABC',
                 })}
-                className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-xs text-[#F8FAFC] placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-base text-[#F8FAFC] placeholder:text-[#818A9A] focus:border-[#22D3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 sm:text-sm"
               />
             </div>
 
@@ -256,7 +256,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
                   en: 'e.g. alex@company.com or @handle',
                   vi: 'VD: 09xx... hoặc @telegram',
                 })}
-                className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-xs text-[#F8FAFC] placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-base text-[#F8FAFC] placeholder:text-[#818A9A] focus:border-[#22D3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 sm:text-sm"
               />
             </div>
           </div>
@@ -278,7 +278,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
                 en: 'Share core features, target platform (iOS/Android/Web), or integration needs...',
                 vi: 'Mô tả nhanh tính năng mong muốn, nền tảng (iOS/Android/Web) hoặc hệ thống cần kết nối...',
               })}
-              className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-xs leading-relaxed text-[#F8FAFC] placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none"
+              className="mt-2 w-full rounded-lg border border-white/[0.1] bg-[#090A0F] px-3 py-2.5 text-base leading-relaxed text-[#F8FAFC] placeholder:text-[#818A9A] focus:border-[#22D3EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 sm:text-sm"
             />
           </div>
         </div>
@@ -290,7 +290,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
               <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
                 {t({ en: 'Generated Project Brief', vi: 'Bản Brief Đã Đóng Gói' })}
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#10B981]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#10B981]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
                 <span>{t({ en: 'Ready', vi: 'Sẵn sàng' })}</span>
               </span>
@@ -304,7 +304,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
           <div className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-4">
             <a
               href={mailtoHref}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#090A0F] transition-colors hover:bg-white"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#090A0F] transition-all hover:bg-white active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
             >
               <Mail className="h-4 w-4" strokeWidth={1.75} />
               <span>
@@ -318,7 +318,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
             <button
               type="button"
               onClick={handleCopyBrief}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-[#11131A] px-4 py-2.5 text-xs font-medium text-[#F8FAFC] transition-colors hover:border-[#22D3EE]/50 hover:bg-[#161922]"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-[#11131A] px-4 py-2.5 text-xs font-medium text-[#F8FAFC] transition-all hover:border-[#22D3EE]/50 hover:bg-[#161922] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
             >
               {copied ? (
                 <>
@@ -343,7 +343,7 @@ export function ProjectInquiryBuilder({ compact = false }: ProjectInquiryBuilder
               )}
             </button>
 
-            <p className="flex items-center justify-center gap-1.5 pt-1 text-center font-mono text-[10px] text-slate-500">
+            <p className="flex items-center justify-center gap-1.5 pt-1 text-center font-mono text-[11px] text-[#818A9A]">
               <Send className="h-3 w-3" strokeWidth={1.5} />
               <span>{STUDIO_CONTACT.email}</span>
             </p>

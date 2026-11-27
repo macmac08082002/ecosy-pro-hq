@@ -75,8 +75,8 @@ export const COMPANY_DIVISIONS: DivisionItem[] = [
       vi: 'Sản phẩm ứng dụng di động chuẩn Store',
     },
     description: {
-      en: 'Native-grade consumer utilities engineered with React Native + Expo New Architecture, local-first SQLite, Firebase diagnostics, and respectful AdMob/IAP monetization. Flagship #1: Ecosy Spend.',
-      vi: 'Xây dựng ứng dụng tiêu dùng chuẩn native bằng React Native + Expo New Architecture, SQLite offline-first, Firebase và mô hình AdMob/IAP văn minh. Flagship #1: Ecosy Spend.',
+      en: 'Native-grade consumer utilities engineered with Flutter (Dart · Native ARM64 120fps), offline-first SQLite, Firebase FCM/Analytics, and respectful AdMob & IAP monetization. Flagship #1: Ecosy Spend.',
+      vi: 'Xây dựng ứng dụng tiêu dùng chuẩn native bằng Flutter (Dart · Native ARM64 120fps), SQLite offline-first, Firebase FCM/Analytics và mô hình AdMob & IAP văn minh. Flagship #1: Ecosy Spend.',
     },
     highlights: {
       en: ['Flagship: Ecosy Spend (In Active Development)', 'Apple HIG & Material 3 Craft', 'Android API 36 & iOS StoreKit 2'],
@@ -194,30 +194,30 @@ export const ENGINEERING_SERVICES: ServiceOffering[] = [
       vi: 'Phát triển Mobile App (iOS & Android)',
     },
     tagline: {
-      en: 'React Native / Expo, Firebase, AdMob / IAP & Full Store Compliance',
-      vi: 'React Native / Expo, Firebase, AdMob / IAP & Duyệt App Store / CH Play',
+      en: 'Flutter (Dart · Native ARM64 120fps), SQLite Offline-First, Firebase FCM/Analytics, AdMob & IAP',
+      vi: 'Flutter (Dart · Native ARM64 120fps), SQLite Offline-First, Firebase FCM/Analytics, AdMob & IAP',
     },
     description: {
-      en: 'We architect and ship native-grade iOS and Android apps built on React Native + Expo New Architecture (Fabric). Engineered for 60-120fps responsiveness, offline-first SQLite reliability, and clean approval through Apple App Store & Google Play Console reviews.',
-      vi: 'Thiết kế và lập trình ứng dụng iOS & Android chất lượng native bằng React Native + Expo New Architecture (Fabric). Tối ưu độ mượt 60-120fps, lưu trữ offline-first SQLite, tích hợp thanh toán IAP/AdMob văn minh và xử lý trọn gói hồ sơ duyệt Store.',
+      en: 'We architect and ship native-grade iOS and Android apps built on Flutter (Dart · Native ARM64 120fps) with the Impeller rendering engine. Engineered for deterministic 120fps responsiveness, offline-first SQLite reliability, Firebase FCM/Analytics, and clean approval through Apple App Store & Google Play Console reviews.',
+      vi: 'Thiết kế và lập trình ứng dụng iOS & Android chất lượng native bằng Flutter (Dart · Native ARM64 120fps) cùng engine đồ họa Impeller. Tối ưu độ mượt 120fps, lưu trữ SQLite offline-first, tích hợp Firebase FCM/Analytics, thanh toán IAP/AdMob văn minh và xử lý trọn gói hồ sơ duyệt Store.',
     },
     deliverables: {
       en: [
-        'Expo New Architecture (Fabric) + TypeScript cross-platform codebase',
-        'Local-first SQLite / SecureStore architecture & 60-120fps Reanimated UI',
+        'Flutter (Dart · Native ARM64 120fps) + Impeller cross-platform codebase for iOS & Android',
+        'Offline-first SQLite (WAL) / Secure Storage architecture & native 120fps motion craft',
         'Firebase Analytics, Crashlytics, FCM Push & Remote Config integration',
-        'Google AdMob (UMP Consent / ATT) & RevenueCat StoreKit 2 / Play Billing IAP',
+        'Google AdMob (UMP Consent / ATT) & StoreKit 2 / Google Play Billing IAP',
         'Store readiness: PrivacyInfo.xcprivacy, Android API 36, TestFlight & Play Console',
       ],
       vi: [
-        'Mã nguồn TypeScript chuẩn Expo New Architecture (Fabric) cho cả iOS & Android',
-        'Kiến trúc Offline-first SQLite / SecureStore & chuyển động mượt 60-120fps',
+        'Mã nguồn Flutter (Dart · Native ARM64 120fps) + Impeller chuẩn cho cả iOS & Android',
+        'Kiến trúc SQLite offline-first (WAL) / Secure Storage & chuyển động native 120fps',
         'Tích hợp trọn bộ Firebase Analytics, Crashlytics, FCM Push & Remote Config',
         'Triển khai Google AdMob (UMP / iOS ATT) & thanh toán IAP qua StoreKit 2 / Play Billing',
         'Hoàn thiện hồ sơ Store: Privacy Manifest, Android API 36, TestFlight & Google Play',
       ],
     },
-    stack: ['React Native', 'Expo EAS', 'TypeScript', 'SQLite', 'Firebase', 'AdMob & IAP'],
+    stack: ['Flutter (Dart)', 'Native ARM64 120fps', 'SQLite Offline', 'Firebase', 'AdMob & IAP', 'StoreKit 2'],
     idealFor: {
       en: 'Founders, consumer studios & businesses launching revenue-ready iOS/Android products.',
       vi: 'Startup, doanh nghiệp & chủ sản phẩm cần ra mắt app iOS/Android bài bản, vượt duyệt Store nhanh.',
@@ -444,7 +444,7 @@ export const ECOSYSTEM_PRODUCTS: ProductItem[] = [
     },
     endpointLabel: 'ecosy.pro/apps/ecosy-spend',
     internalRoute: '/apps/ecosy-spend',
-    stack: ['React Native + Expo', 'Offline SQLite', 'Apple HIG & Material 3', 'Firebase & AdMob Ready'],
+    stack: ['Flutter (Dart · ARM64 120fps)', 'Offline SQLite', 'Firebase FCM/Analytics', 'AdMob & IAP'],
     icon: 'smartphone',
   },
 ];
@@ -481,10 +481,10 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
     },
     image: '/team/kairo.webp',
     bio: {
-      en: 'Architects high-reliability distributed APIs, edge workers, and cross-platform native-grade mobile foundations built for predictable latency and 60-120fps responsiveness.',
-      vi: 'Thiết kế hệ thống backend phân tán, edge worker và nền tảng di động React Native / Expo đạt độ mượt 60-120fps cùng kiến trúc offline-first bền vững.',
+      en: 'Architects high-reliability distributed APIs, edge workers, and cross-platform Flutter (Dart · Native ARM64 120fps) mobile foundations built for predictable latency and offline-first SQLite durability.',
+      vi: 'Thiết kế hệ thống backend phân tán, edge worker và nền tảng di động Flutter (Dart · Native ARM64 120fps) cùng kiến trúc SQLite offline-first bền vững.',
     },
-    focus: ['Mobile Architecture', 'Edge Systems', 'TypeScript & Rust'],
+    focus: ['Flutter & Dart', 'Edge Systems', 'TypeScript & Rust'],
   },
   {
     id: 'aria',

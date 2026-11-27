@@ -1,0 +1,13 @@
+# Cloudflare Workers Assets Ignore (copied to dist/.assetsignore by Vite)
+wrangler.jsonc
+wrangler.toml
+.wrangler/
+.env
+.env.*
+.git/
+.gitignore
+package.json
+package-lock.json
+tsconfig*.json
+worker.js
+*.map

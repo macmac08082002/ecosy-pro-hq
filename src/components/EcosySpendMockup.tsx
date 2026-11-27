@@ -207,8 +207,8 @@ export function EcosySpendMockup({
             subtle: 'bg-[#F1EFEA]',
             border: 'border-[#E6E3DC]',
             textPrimary: 'text-[#111418]',
-            textSecondary: 'text-[#5B6270]',
-            textTertiary: 'text-[#8A92A0]',
+            textSecondary: 'text-[#525866]',
+            textTertiary: 'text-[#646B78]',
             accentBg: 'bg-[#0F766E] text-white',
             accentSoft: 'bg-[#E6F4F1] text-[#0F766E]',
             accentText: 'text-[#0F766E]',
@@ -226,8 +226,8 @@ export function EcosySpendMockup({
             subtle: 'bg-[#1C2029]',
             border: 'border-[#262B36]',
             textPrimary: 'text-[#F4F5F7]',
-            textSecondary: 'text-[#949CA9]',
-            textTertiary: 'text-[#636B78]',
+            textSecondary: 'text-[#9AA3B2]',
+            textTertiary: 'text-[#818A9A]',
             accentBg: 'bg-[#2DD4BF] text-[#0B0D10]',
             accentSoft: 'bg-[#112A28] text-[#2DD4BF]',
             accentText: 'text-[#2DD4BF]',
@@ -328,7 +328,7 @@ export function EcosySpendMockup({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setScreen(tab.key)}
-                className={`flex-1 rounded-md px-2 py-1.5 text-[11px] font-medium transition-colors ${
+                className={`flex-1 rounded-md px-2 py-1.5 text-[11px] font-medium transition-all active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
                   active
                     ? 'bg-[#F8FAFC] text-[#090A0F]'
                     : 'text-slate-400 hover:text-white'
@@ -345,7 +345,7 @@ export function EcosySpendMockup({
           type="button"
           onClick={() => setPhoneTheme((prev) => (prev === 'paper' ? 'obsidian' : 'paper'))}
           aria-label="Toggle Ecosy Spend Warm Paper or Obsidian Ink theme"
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#11131A] px-2.5 text-[11px] font-medium text-slate-300 transition-colors hover:border-white/[0.18] hover:text-white"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#11131A] px-2.5 text-[11px] font-medium text-slate-300 transition-all hover:border-white/[0.18] hover:text-white active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
         >
           {isPaper ? (
             <>
@@ -379,7 +379,7 @@ export function EcosySpendMockup({
               09:41
             </span>
             <div className="h-5 w-20 rounded-full bg-[#090A0F]" aria-hidden="true" />
-            <div className={`flex items-center gap-1 text-[10px] font-medium ${palette.textSecondary}`}>
+            <div className={`flex items-center gap-1 text-[11px] font-medium ${palette.textSecondary}`}>
               <WifiOff className="h-3 w-3" strokeWidth={1.75} />
               <span className="font-mono">LOCAL</span>
             </div>
@@ -397,7 +397,7 @@ export function EcosySpendMockup({
                     Ecosy Spend
                   </h3>
                 </div>
-                <div className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold ${palette.accentSoft}`}>
+                <div className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${palette.accentSoft}`}>
                   <ShieldCheck className="h-3 w-3" strokeWidth={1.75} />
                   <span>{t({ en: 'Offline', vi: 'Offline' })}</span>
                 </div>
@@ -495,7 +495,7 @@ export function EcosySpendMockup({
                         <p className={`text-xs font-semibold leading-tight ${palette.textPrimary}`}>
                           {locale === 'vi' ? tx.titleVi : tx.titleEn}
                         </p>
-                        <p className={`mt-0.5 text-[10px] ${palette.textTertiary}`}>{tx.time}</p>
+                        <p className={`mt-0.5 text-[11px] ${palette.textTertiary}`}>{tx.time}</p>
                       </div>
                     </div>
                     <span
@@ -520,7 +520,7 @@ export function EcosySpendMockup({
                   <span className={`text-[11px] font-semibold uppercase tracking-wider ${palette.textTertiary}`}>
                     {t({ en: '3-Second Tactile Entry', vi: 'Ghi siêu tốc 3 giây' })}
                   </span>
-                  <span className={`rounded-full px-2 py-0.5 font-mono text-[10px] ${palette.accentSoft}`}>
+                  <span className={`rounded-full px-2 py-0.5 font-mono text-[11px] ${palette.accentSoft}`}>
                     {locale === 'vi' ? 'VND' : 'USD / FX'}
                   </span>
                 </div>
@@ -596,7 +596,7 @@ export function EcosySpendMockup({
                 <button
                   type="button"
                   onClick={handleLogTransaction}
-                  className={`mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold transition-opacity hover:opacity-95 ${palette.accentBg}`}
+                  className={`mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold transition-all hover:opacity-95 active:scale-[0.97] ${palette.accentBg}`}
                 >
                   <Plus className="h-4 w-4" strokeWidth={2} />
                   <span>
@@ -658,7 +658,7 @@ export function EcosySpendMockup({
                           <p className={`text-xs font-semibold leading-tight ${palette.textPrimary}`}>
                             {bill.name}
                           </p>
-                          <p className={`mt-0.5 text-[10px] ${palette.textSecondary}`}>
+                          <p className={`mt-0.5 text-[11px] ${palette.textSecondary}`}>
                             {locale === 'vi' ? bill.cycleVi : bill.cycleEn}
                           </p>
                         </div>
@@ -669,7 +669,7 @@ export function EcosySpendMockup({
                           {formatMoney(bill.amountVnd, locale)}
                         </p>
                         <span
-                          className={`mt-1 inline-block rounded-full px-2 py-0.5 font-mono text-[9px] font-semibold ${
+                          className={`mt-1 inline-block rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${
                             bill.daysLeft <= 1
                               ? palette.dangerPill
                               : bill.daysLeft <= 3
@@ -683,7 +683,7 @@ export function EcosySpendMockup({
                     </div>
 
                     <div className={`mt-2.5 flex items-center justify-between border-t pt-2 ${palette.border}`}>
-                      <span className={`text-[10px] ${palette.textTertiary}`}>
+                      <span className={`text-[11px] ${palette.textTertiary}`}>
                         {bill.reviewed
                           ? t({ en: 'Alert acknowledged', vi: 'Đã xác nhận xử lý' })
                           : t({ en: 'Reminder active', vi: 'Đang bật cảnh báo' })}
@@ -691,7 +691,7 @@ export function EcosySpendMockup({
                       <button
                         type="button"
                         onClick={() => toggleBillReviewed(bill.id)}
-                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold transition-all active:scale-[0.97] ${
                           bill.reviewed ? palette.subtle : palette.accentSoft
                         }`}
                       >
@@ -714,7 +714,7 @@ export function EcosySpendMockup({
             <button
               type="button"
               onClick={() => setScreen('ledger')}
-              className={`flex flex-col items-center gap-0.5 rounded-lg py-1 text-[10px] font-medium ${
+              className={`flex flex-col items-center gap-0.5 rounded-lg py-1 text-[11px] font-medium transition-transform active:scale-[0.97] ${
                 screen === 'ledger' ? palette.accentText : palette.textTertiary
               }`}
             >
@@ -724,7 +724,7 @@ export function EcosySpendMockup({
             <button
               type="button"
               onClick={() => setScreen('keypad')}
-              className={`flex flex-col items-center gap-0.5 rounded-lg py-1 text-[10px] font-medium ${
+              className={`flex flex-col items-center gap-0.5 rounded-lg py-1 text-[11px] font-medium transition-transform active:scale-[0.97] ${
                 screen === 'keypad' ? palette.accentText : palette.textTertiary
               }`}
             >
@@ -734,7 +734,7 @@ export function EcosySpendMockup({
             <button
               type="button"
               onClick={() => setScreen('radar')}
-              className={`flex flex-col items-center gap-0.5 rounded-lg py-1 text-[10px] font-medium ${
+              className={`flex flex-col items-center gap-0.5 rounded-lg py-1 text-[11px] font-medium transition-transform active:scale-[0.97] ${
                 screen === 'radar' ? palette.accentText : palette.textTertiary
               }`}
             >
