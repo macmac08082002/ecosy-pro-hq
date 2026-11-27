@@ -1,0 +1,19 @@
+{
+  "name": "ecosy-pro-hq",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "ecosy.pro",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.ecosy.pro",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,8 @@
+# Ecosy Studio (ecosy.pro) - Authorized Sellers for Apps (IAB Tech Lab app-ads.txt v1.0)
+# Contact: lehongduc.08082002@gmail.com
+# Official Studio HQ: https://ecosy.pro
+#
+# When Google AdMob monetization is activated for published mobile titles,
+# replace the placeholder line below with the active Google AdMob Publisher ID:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+CONTACT=lehongduc.08082002@gmail.com
